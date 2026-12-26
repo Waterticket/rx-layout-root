@@ -16,7 +16,7 @@
   --bg-dropdown-header: linear-gradient(135deg, #5865f208, #845ef708);
 }
 
-body.color_scheme_dark {
+@mixin color-scheme-dark {
   --bg-body: #181818;
   --bg-header: #1e1e1ef4;
   --bg-dropdown: #252525;
@@ -30,6 +30,23 @@ body.color_scheme_dark {
   --shadow-color: rgba(0, 0, 0, 0.5);
   --icon-filter: invert(1) brightness(2);
   --bg-dropdown-header: var(--bg-dropdown);
+}
+
+body.color_scheme_dark {
+  @include color-scheme-dark;
+}
+
+// First-paint fallback.
+//
+// A visitor who has never picked a scheme has no rx_color_scheme cookie, so
+// ModuleHandler emits a bare <body> and the color_scheme_dark class is only
+// added by detectColorScheme() once parsing reaches the inline script. Without
+// this block the page paints with the light values first and then repaints,
+// which is visible as a white flash on every load.
+@media (prefers-color-scheme: dark) {
+  body:not(.color_scheme_light):not(.color_scheme_dark) {
+    @include color-scheme-dark;
+  }
 }
 
 * {
@@ -418,11 +435,15 @@ ul, ol {
   background: var(--bg-dropdown);
   z-index: 1000;
   overflow-y: auto;
-  transition: left 0.3s;
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  visibility: hidden;
+  transition: left 0.3s, visibility 0s 0.3s;
+  box-shadow: none;
 
   &.active {
     left: 0;
+    visibility: visible;
+    transition: left 0.3s, visibility 0s;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
   }
 
   .mobile-menu-header {
@@ -595,16 +616,17 @@ ul, ol {
 .content-wrapper {
   padding: 4rem 0 1.7rem;
   min-height: calc(100vh - 5.7rem);
+  overflow-x: clip;
 }
 
 .content-layout {
   display: grid;
-  grid-template-columns: 18rem 1fr;
+  grid-template-columns: 18rem minmax(0, 1fr);
   gap: 5rem;
   align-items: start;
 
   &.no-sidebar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -697,6 +719,7 @@ ul, ol {
 // Main Content
 // ========================================
 .main-content {
+  min-width: 0;
   min-height: 42.9rem;
 }
 
@@ -705,7 +728,7 @@ ul, ol {
 // ========================================
 @media (max-width: 1024px) {
   .content-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .rb-header .header-inner {

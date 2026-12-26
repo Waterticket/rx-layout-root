@@ -85,6 +85,10 @@
 
         <button type="submit" class="btn-login" tabindex="4">로그인</button>
 
+        @if(class_exists('Rhymix\Modules\Sociallogin\Models\User'))
+        {!! Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons() !!}
+        @endif
+
         <div class="form-footer">
           <span class="footer-text">아직 회원이 아니신가요?</span>
           <a href="{{ getUrl('', 'act','dispMemberSignUpForm') }}" class="link-signup" tabindex="6" rel="nofollow">회원가입 하기</a>
