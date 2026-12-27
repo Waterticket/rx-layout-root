@@ -85,8 +85,8 @@
 
         <button type="submit" class="btn-login" tabindex="4">로그인</button>
 
-        @if(class_exists('Rhymix\Modules\Sociallogin\Models\User'))
-        {!! Rhymix\Modules\Sociallogin\Models\User::getSocialloginButtons() !!}
+        @if(class_exists('Rhymix\Modules\Sociallogin\Api\SocialLogin'))
+        {!! Rhymix\Modules\Sociallogin\Api\SocialLogin::getButtons() !!}
         @endif
 
         <div class="form-footer">
