@@ -4,7 +4,11 @@
 
   $has_profile_image = !empty($logged_info->profile_image?->src);
   $profile_image = $logged_info->profile_image?->src ?? '';
-  $nick_name = $logged_info->nick_name ?? '사용자';
+  $display_name = $logged_info->nick_name ?? '사용자';
+  if (($layout_info->profile_name_type ?? '') === 'user_name' && !empty($logged_info->user_name)) {
+    $display_name = $logged_info->user_name;
+  }
+  $level_display = $layout_info->level_display ?? '';
 
   // Point calculation
   if (!isset($GLOBALS['_point_config_cache'])) {
@@ -18,7 +22,7 @@
   $nextstep = 0;
   $nextpoint = 0;
 
-  if (isset($logged_info->member_srl) && isset($pointConfig->level_step)) {
+  if ($level_display !== 'none' && isset($logged_info->member_srl) && isset($pointConfig->level_step)) {
     $point = (int)(getModel('point')->getPoint($logged_info->member_srl));
     $user_points = $point;
 
@@ -52,7 +56,7 @@
 <div class="user-profile-wrapper">
   <button class="user-profile-btn" id="userProfileBtn">
     @if($has_profile_image)
-      <img src="{{ $profile_image }}" alt="{{ $nick_name }}" class="profile-image">
+      <img src="{{ $profile_image }}" alt="{{ $display_name }}" class="profile-image">
     @else
       <img src="../icons/user.svg" alt="user">
     @endif
@@ -60,17 +64,23 @@
   <div class="user-dropdown" id="userDropdown">
     <div class="dropdown-header">
       <div class="dropdown-user-info">
-        <strong class="user-name">{{ $nick_name }}</strong>
+        <strong class="user-name">{{ $display_name }}</strong>
+        @if($level_display !== 'none')
         <div class="user-level">
+          @if($level_display !== 'point')
           <span class="level-label">레벨 {{ $user_level }}</span>
           <span class="level-separator">/</span>
+          @endif
           <span class="points-label">포인트 {{ $user_points_formatted }}</span>
         </div>
+        @endif
       </div>
+      @if($level_display !== 'none' && $level_display !== 'point')
       <div class="progress-bar" title="포인트 {{ $user_points }}/{{ $nextpoint }} - {{ $percent }}%">
         <div class="progress-fill" style="{{ $progress_style }}"></div>
       </div>
       <div class="next-level-info">다음 레벨까지 {{ number_format($nextstep) }} 남음</div>
+      @endif
     </div>
     <ul class="dropdown-menu">
       @if($this->user->isAdmin())
