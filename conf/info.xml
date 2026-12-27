@@ -2,7 +2,7 @@
 <layout version="0.2">
     <title xml:lang="ko">Root</title>
     <description xml:lang="ko">깔끔한 레이아웃입니다.</description>
-    <version>1.1.2</version>
+    <version>1.2.0</version>
     <date>2026-12-28</date>
     <author email_address="waterticket@potatosoft.kr" link="https://potatosoft.kr">
         <name xml:lang="ko">Waterticket</name>
@@ -65,6 +65,33 @@
                 </options>
                 <options value="N">
                     <title xml:lang="ko">사용안함</title>
+                </options>
+            </var>
+
+            <var name="profile_name_type" type="radio">
+                <title xml:lang="ko">프로필 메뉴에 표시할 이름</title>
+                <description xml:lang="ko">로그인한 회원의 프로필 메뉴에 표시할 이름을 선택합니다. 이름이 비어 있으면 닉네임을 표시하며, 게시글이나 댓글 등의 작성자 표시에는 영향을 주지 않습니다.</description>
+
+                <options value="">
+                    <title xml:lang="ko">닉네임(기본값)</title>
+                </options>
+                <options value="user_name">
+                    <title xml:lang="ko">이름</title>
+                </options>
+            </var>
+
+            <var name="level_display" type="radio">
+                <title xml:lang="ko">레벨/포인트 표시</title>
+                <description xml:lang="ko">프로필 메뉴에 레벨과 포인트를 표시할 방식을 선택합니다. 포인트만 표시하면 레벨 진행 바와 다음 레벨 안내도 숨겨집니다.</description>
+
+                <options value="">
+                    <title xml:lang="ko">레벨 + 포인트(기본값)</title>
+                </options>
+                <options value="point">
+                    <title xml:lang="ko">포인트만</title>
+                </options>
+                <options value="none">
+                    <title xml:lang="ko">표시 안 함</title>
                 </options>
             </var>
         </group>
