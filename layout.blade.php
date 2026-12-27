@@ -1,4 +1,8 @@
 @load('layout.scss')
+@php
+  // 로그인 창에는 캡차가 없으므로, 로그인 캡차를 사용하면 창 대신 로그인 화면으로 이동
+  $use_login_modal = !$this->user->isMember() && !SpamfilterModel::isCaptchaEnabled('login');
+@endphp
 
 <!-- Header -->
 <header class="rb-header" id="header">
@@ -11,7 +15,7 @@
       </button>
 
       <h1 class="logo">
-        <a href="/">
+        <a href="{{ ($layout_info->logo_url ?? '') ?: getUrl('') }}">
           @if(!empty($layout_info->logo_img))
           <img src="{{ $layout_info->logo_img }}" alt="{{ $layout_info->logo_text }}" class="logo-pc">
           <img src="{{ $layout_info->logo_img }}" alt="{{ $layout_info->logo_text }}" class="logo-mo">
@@ -31,7 +35,7 @@
                 <div class="submenu">
                   <div class="submenu-title">{{ $menu_item['text'] }}</div>
                   @foreach($menu_item['list'] as $child_item)
-                    <a href="{{ $child_item['href'] }}" @if($menu_item['open_window'] === 'Y') target="_blank" @endif>{{ $child_item['text'] }}</a>
+                    <a href="{{ $child_item['href'] }}" @if($child_item['open_window'] === 'Y') target="_blank" @endif>{{ $child_item['text'] }}</a>
                   @endforeach
                 </div>
               @endif
@@ -57,15 +61,15 @@
       </button>
       @endif
 
-      @if(Context::get('is_logged') && $layout_info->use_notification !== 'N')
+      @if($this->user->isMember() && $layout_info->use_notification !== 'N')
         @include('components/notification-dropdown')
       @endif
 
       <div class="user-actions">
-        @if(Context::get('is_logged'))
+        @if($this->user->isMember())
           @include('components/user-profile-dropdown')
         @else
-          <a href="@url(['act' => 'dispMemberLoginForm'])" class="user-link login">로그인</a>
+          <a href="@url(['act' => 'dispMemberLoginForm'])" @class(['user-link', 'login' => $use_login_modal])>로그인</a>
           <a href="@url(['act' => 'dispMemberSignUpForm'])" class="btn-signup">회원가입</a>
         @endif
       </div>
@@ -105,7 +109,7 @@
           </button>
           <ul class="mobile-submenu">
             @foreach($menu_item['list'] as $child_item)
-              <li><a href="{{ $child_item['href'] }}" @if($menu_item['open_window'] === 'Y') target="_blank" @endif>{{ $child_item['text'] }}</a></li>
+              <li><a href="{{ $child_item['href'] }}" @if($child_item['open_window'] === 'Y') target="_blank" @endif>{{ $child_item['text'] }}</a></li>
             @endforeach
           </ul>
         @else
@@ -117,9 +121,9 @@
     @endforelse
   </ul>
 
-  @if(!Context::get('is_logged'))
+  @if(!$this->user->isMember())
   <div class="mobile-menu-auth">
-    <a href="@url(['act' => 'dispMemberLoginForm'])" class="mobile-login login">로그인</a>
+    <a href="@url(['act' => 'dispMemberLoginForm'])" @class(['mobile-login', 'login' => $use_login_modal])>로그인</a>
     <a href="@url(['act' => 'dispMemberSignUpForm'])" class="mobile-signup">회원가입</a>
   </div>
   @endif
@@ -128,7 +132,7 @@
 <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
 
 <!-- Login Modal -->
-@if(!Context::get('is_logged'))
+@if($use_login_modal)
   @include('components/login-modal')
 @endif
 
@@ -353,18 +357,8 @@
     tabBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-
-        // Handle "모두 삭제" button (second tab)
-        if (btn.dataset.tab === 'unread') {
-          if (confirm('모든 알림을 삭제하시겠습니까?')) {
-            // TODO: Implement delete all notifications functionality
-            console.log('Delete all notifications');
-          }
-        } else {
-          // Regular tab switching
-          tabBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-        }
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       });
     });
   }

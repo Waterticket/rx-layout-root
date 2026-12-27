@@ -35,7 +35,7 @@
       $percent = 100;
       $nextstep = 0;
     } else {
-      $prepoint = $pointConfig->level_step[$user_level];
+      $prepoint = $pointConfig->level_step[$user_level] ?? 0;
       $nextpoint = $pointConfig->level_step[$user_level + 1];
       $range = $nextpoint - $prepoint;
 
@@ -73,7 +73,7 @@
       <div class="next-level-info">다음 레벨까지 {{ number_format($nextstep) }} 남음</div>
     </div>
     <ul class="dropdown-menu">
-      @if($logged_info->is_admin == 'Y')
+      @if($this->user->isAdmin())
       <li>
         <a href="{{ getUrl('', 'module', 'admin') }}" target="_blank" class="dropdown-item">
           <img src="../icons/settings.svg" alt="settings">
