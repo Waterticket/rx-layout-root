@@ -2,8 +2,8 @@
 <layout version="0.2">
     <title xml:lang="ko">Root</title>
     <description xml:lang="ko">깔끔한 레이아웃입니다.</description>
-    <version>1.1.1</version>
-    <date>2026-12-27</date>
+    <version>1.1.2</version>
+    <date>2026-12-28</date>
     <author email_address="waterticket@potatosoft.kr" link="https://potatosoft.kr">
         <name xml:lang="ko">Waterticket</name>
     </author>
