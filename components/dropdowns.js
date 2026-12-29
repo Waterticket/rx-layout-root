@@ -40,25 +40,3 @@ const onClickNotiReadAll = function() {
     confirmHandler();
   }
 }
-
-/**
- * Toggle notification dropdown
- */
-document.addEventListener('DOMContentLoaded', function() {
-  const toggleBtn = document.getElementById('notificationToggleBtn');
-  const dropdown = document.getElementById('notificationDropdown');
-
-  if (toggleBtn && dropdown) {
-    toggleBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      dropdown.classList.toggle('show');
-    });
-
-    // Close dropdown when clicking outside
-    document.addEventListener('click', function(e) {
-      if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
-        dropdown.classList.remove('show');
-      }
-    });
-  }
-});

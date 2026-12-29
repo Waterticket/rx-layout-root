@@ -1,7 +1,26 @@
 // ========================================
 // Login Modal
 // ========================================
+// 색상과 크기는 Root 회원 스킨(modules/member/skins/root)의 로그인 화면과 동일하게 유지
+@mixin login-modal-dark {
+  --login-field-border: #555555;
+  --login-border: #3a3a3a;
+  --login-link: #a5b0ff;
+  --login-accent-bg: #32365a;
+  --login-danger: #ff8f8f;
+  --login-danger-bg: #402427;
+  color-scheme: dark;
+}
+
 .modal-overlay {
+  --login-field-border: #ced4da;
+  --login-border: var(--border-color);
+  --login-link: #4752c4;
+  --login-accent-bg: #eef0fe;
+  --login-danger: #c92a2a;
+  --login-danger-bg: #fff0f0;
+  color-scheme: light;
+
   position: fixed;
   top: 0;
   left: 0;
@@ -15,7 +34,7 @@
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s;
-  padding: 1.4rem;
+  padding: 1.7rem;
 
   &.active {
     opacity: 1;
@@ -26,12 +45,14 @@
     background: var(--bg-dropdown);
     border-radius: 1.1rem;
     width: 100%;
-    max-width: 28.6rem;
+    max-width: 32rem;
     box-shadow: 0 8px 32px var(--shadow-color);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--login-border);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     transform: translateY(-2rem);
     transition: transform 0.3s;
-    max-height: calc(100vh - 2.8rem);
+    max-height: 100%;
     overflow-y: auto;
   }
 
@@ -43,12 +64,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.7rem 2rem;
-    border-bottom: 1px solid var(--border-color);
+    padding: 2.3rem 2.3rem 0;
 
     .modal-title {
-      font-size: 1.4rem;
+      font-size: 1.6rem;
       font-weight: 700;
+      line-height: 1.4;
       color: var(--text-primary);
       margin: 0;
     }
@@ -77,12 +98,19 @@
   }
 
   .modal-body {
-    padding: 2rem;
+    padding: 1.7rem 2.3rem 2.3rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid #5865f2;
+    outline-offset: 2px;
   }
 
   // Form Styles
   .form-group {
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.7rem;
 
     .form-label {
       display: block;
@@ -94,58 +122,45 @@
 
     .form-input {
       width: 100%;
-      padding: 0.9rem 1.1rem;
-      font-size: 1rem;
-      color: var(--text-primary);
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 0.6rem;
-      outline: none;
-      transition: all 0.2s;
+      height: auto;
+      min-height: 3.1rem;
+      margin: 0;
+      padding: 0.6rem 1.1rem;
       font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--login-field-border);
+      border-radius: 0.6rem;
+      box-shadow: none;
 
       &::placeholder {
         color: var(--text-placeholder);
       }
 
       &:focus {
-        background: var(--bg-input);
         border-color: #5865f2;
-        box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.1);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
       }
     }
   }
 
-  .validator-message {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 1.1rem;
-    margin-bottom: 1.4rem;
+  .validator-message,
+  .keep-warning {
+    margin-bottom: 1.7rem;
+    padding: 1.1rem 1.1rem;
     border-radius: 0.6rem;
-    font-size: 0.9rem;
-    line-height: 1.4;
+    background: var(--login-accent-bg);
+    color: var(--login-link);
+    font-size: 0.95rem;
+  }
+
+  .validator-message.error {
+    background: var(--login-danger-bg);
+    color: var(--login-danger);
     animation: shake 0.4s ease-in-out;
-
-    img, svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    &.error {
-      background: #fee;
-      border: 1px solid #fcc;
-      color: #c00;
-
-      img, svg {
-        stroke: #c00;
-      }
-    }
-
-    span {
-      flex: 1;
-    }
   }
 
   @keyframes shake {
@@ -154,88 +169,111 @@
     20%, 40%, 60%, 80% { transform: translateX(0.5rem); }
   }
 
+  // 로그인 유지를 체크했을 때만 안내문을 표시
+  .keep-warning {
+    display: none;
+  }
+
+  .form-options:has(input:checked) + .keep-warning {
+    display: block;
+  }
+
   .form-options {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 0.6rem;
     margin-bottom: 1.7rem;
+    font-size: 0.95rem;
 
     .checkbox-label {
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      color: var(--text-primary);
       cursor: pointer;
-      user-select: none;
 
       input[type="checkbox"] {
-        width: 1.1rem;
-        height: 1.1rem;
-        cursor: pointer;
+        flex: none;
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 0;
         accent-color: #5865f2;
-      }
-
-      span {
-        font-size: 0.9rem;
-        color: var(--text-primary);
       }
     }
 
     .link-text {
-      font-size: 0.9rem;
       color: var(--text-secondary);
-      transition: color 0.2s;
 
       &:hover {
-        color: #5865f2;
+        color: var(--login-link);
       }
     }
   }
 
   .btn-login {
     width: 100%;
-    padding: 0.9rem;
+    min-height: 3.4rem;
+    padding: 0.6rem 1.7rem;
+    font-family: inherit;
     font-size: 1.1rem;
-    font-weight: 700;
-    color: white;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
     background: #5865f2;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 0.6rem;
     cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
+    transition: background-color 0.2s;
 
     &:hover {
       background: #4752c4;
     }
+  }
 
-    &:active {
-      transform: scale(0.98);
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin: 1.7rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+
+    &::before,
+    &::after {
+      flex: 1;
+      height: 1px;
+      background: var(--login-border);
+      content: "";
     }
   }
 
   .form-footer {
     margin-top: 1.7rem;
     padding-top: 1.7rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid var(--login-border);
+    color: var(--text-secondary);
     text-align: center;
 
-    .footer-text {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-right: 0.4rem;
-    }
-
     .link-signup {
-      font-size: 0.9rem;
-      color: #5865f2;
+      color: var(--login-link);
       font-weight: 600;
-      transition: color 0.2s;
 
       &:hover {
-        color: #4752c4;
         text-decoration: underline;
       }
     }
+  }
+}
+
+body.color_scheme_dark .modal-overlay {
+  @include login-modal-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.color_scheme_light):not(.color_scheme_dark) .modal-overlay {
+    @include login-modal-dark;
   }
 }
 
@@ -247,15 +285,23 @@
     .modal-container {
       max-width: 100%;
       border-radius: 0;
-      max-height: 100vh;
     }
 
     .modal-header {
-      padding: 1.4rem 1.4rem;
+      padding: 1.7rem 1.1rem 0;
     }
 
     .modal-body {
-      padding: 1.4rem;
+      padding: 1.7rem 1.1rem;
+    }
+
+    // 글자가 16px보다 작으면 iOS에서 입력할 때 화면이 확대됨
+    .form-group .form-input {
+      font-size: 16px;
+    }
+
+    .btn-login {
+      min-height: 44px;
     }
   }
 }

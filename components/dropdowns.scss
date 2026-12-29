@@ -1,3 +1,5 @@
+// 간격(margin, padding, gap)은 0.3 / 0.6 / 1.1 / 1.7 / 2.3rem만 사용
+
 // ========================================
 // User Profile Dropdown
 // ========================================
@@ -21,8 +23,6 @@
       width: 20px;
       height: 20px;
       filter: var(--icon-filter);
-      border-radius: 50%;
-      object-fit: cover;
     }
 
     &:hover {
@@ -61,7 +61,7 @@
     }
 
     .dropdown-header {
-      padding: 1.4rem;
+      padding: 1.7rem;
       background: var(--bg-dropdown-header);
       border-bottom: 1px solid var(--border-color);
 
@@ -73,13 +73,13 @@
           font-size: 1.1rem;
           font-weight: 700;
           color: var(--text-primary);
-          margin-bottom: 0.4rem;
+          margin-bottom: 0.3rem;
         }
 
         .user-level {
           display: flex;
           align-items: center;
-          gap: 0.4rem;
+          gap: 0.3rem;
           font-size: 0.9rem;
 
           .level-label {
@@ -123,8 +123,8 @@
       .dropdown-item {
         display: flex;
         align-items: center;
-        gap: 0.9rem;
-        padding: 0.9rem 1.1rem;
+        gap: 1.1rem;
+        padding: 0.6rem 1.1rem;
         border-radius: 0.6rem;
         transition: all 0.2s;
         font-size: 1rem;
@@ -198,7 +198,8 @@
       justify-content: center;
       border-radius: 0.7rem;
       padding: 0 0.3rem;
-      border: 2px solid white;
+      border: 2px solid var(--bg-header);
+      background-clip: padding-box; // 반투명한 테두리에 배지 색이 비치지 않게 함
     }
   }
 
@@ -220,7 +221,6 @@
     display: flex;
     flex-direction: column;
 
-    &.show,
     &.active {
       opacity: 1;
       visibility: visible;
@@ -228,12 +228,12 @@
     }
 
     .notification-header {
-      padding: 1.1rem 1.4rem;
+      padding: 1.1rem;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 1.1rem;
 
       .notification-tabs {
         display: flex;
@@ -250,7 +250,7 @@
           transition: all 0.2s;
           display: flex;
           align-items: center;
-          gap: 0.4rem;
+          gap: 0.3rem;
 
           .count {
             background: #5865f2;
@@ -283,7 +283,7 @@
         font-size: 0.9rem;
         color: var(--text-secondary);
         background: transparent;
-        padding: 0.4rem 0.6rem;
+        padding: 0.3rem 0.6rem;
         border-radius: 0.4rem;
         transition: all 0.2s;
         white-space: nowrap;
@@ -312,8 +312,8 @@
     .notification-list {
       .notification-item {
         display: flex;
-        gap: 0.9rem;
-        padding: 1.1rem 1.4rem;
+        gap: 1.1rem;
+        padding: 1.1rem;
         border-bottom: 1px solid var(--bg-hover);
         transition: all 0.2s;
         cursor: pointer;
@@ -393,7 +393,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2.9rem 1.4rem;
+      padding: 2.3rem 1.1rem;
       text-align: center;
 
       img, svg {
@@ -408,7 +408,7 @@
         font-size: 1.1rem;
         font-weight: 600;
         color: var(--text-primary);
-        margin-bottom: 0.4rem;
+        margin-bottom: 0.3rem;
       }
 
       .empty-subtitle {
@@ -418,12 +418,12 @@
     }
 
     .notification-footer {
-      padding: 0.9rem 1.4rem;
+      padding: 1.1rem;
       border-top: 1px solid var(--border-color);
 
       .view-all-btn {
         width: 100%;
-        padding: 0.7rem;
+        padding: 0.6rem;
         font-size: 1rem;
         font-weight: 600;
         color: #5865f2;

@@ -2,6 +2,14 @@
 @php
   // 로그인 창에는 캡차가 없으므로, 로그인 캡차를 사용하면 창 대신 로그인 화면으로 이동
   $use_login_modal = !$this->user->isMember() && !SpamfilterModel::isCaptchaEnabled('login');
+
+  // 페이지를 이동할 때 다크모드에서 흰 배경이 보이지 않도록, CSS보다 먼저 브라우저에 색상 모드를 알림
+  $color_scheme = array_intersect(['dark', 'light'], array_map(fn(\$class) => str_replace('color_scheme_', '', \$class), Context::getBodyClassList()));
+  Context::addMetaTag('color-scheme', array_first($color_scheme) ?: 'light dark');
+
+  // 폰트 CSS는 용량이 커서 화면 표시를 늦추므로, 기다리지 않고 화면을 먼저 그림
+  $font_url = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css';
+  Context::addHtmlHeader('<link rel="stylesheet" href="' . $font_url . '" media="print" onload="this.onload=null;this.media=\'all\'" /><noscript><link rel="stylesheet" href="' . $font_url . '" /></noscript>');
 @endphp
 
 <!-- Header -->
