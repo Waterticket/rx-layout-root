@@ -1,5 +1,4 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css");
-
+// 간격(margin, padding, gap)은 0.3 / 0.6 / 1.1 / 1.7 / 2.3rem만 사용
 :root {
   --bg-body: #ffffff;
   --bg-header: #fffffff4;
@@ -49,6 +48,15 @@ body.color_scheme_dark {
   }
 }
 
+// 브라우저 기본 배경과 스크롤바의 색. CSS를 읽기 전에는 layout.blade.php의 color-scheme 메타 태그가 적용됨
+:root:has(> body.color_scheme_light) {
+  color-scheme: light;
+}
+
+:root:has(> body.color_scheme_dark) {
+  color-scheme: dark;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -65,6 +73,7 @@ body {
   line-height: 1.6;
   color: var(--text-primary);
   background: var(--bg-body);
+  color-scheme: light; // 입력란 등 본문 요소의 기본 색은 바꾸지 않음
 }
 
 a {
@@ -87,7 +96,7 @@ ul, ol {
 .container {
   max-width: 100rem;
   margin: 0 auto;
-  padding: 0 2.5rem;
+  padding: 0 2.3rem;
 }
 
 // ========================================
@@ -108,7 +117,7 @@ ul, ol {
   .header-inner {
     max-width: 100rem;
     margin: 0 auto;
-    padding: 0 2.5rem;
+    padding: 0 2.3rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -118,7 +127,7 @@ ul, ol {
   .header-left {
     display: flex;
     align-items: center;
-    gap: 2.9rem;
+    gap: 2.3rem;
     flex: 1;
   }
 
@@ -158,7 +167,7 @@ ul, ol {
 // Mobile Menu Toggle
 .mobile-menu-toggle {
   display: none;
-  gap: 0.4rem;
+  gap: 0.4rem; // 아이콘의 줄 간격
   padding: 0.6rem;
 
   &.button {
@@ -167,8 +176,9 @@ ul, ol {
 
   span.hamburger-line {
     width: 1.6rem;
-    height: 2px;
-    background: var(--text-primary);
+    height: 1.67px; // 20px 아이콘의 선 굵기와 동일
+    background: #666;
+    filter: var(--icon-filter);
     border-radius: 2px;
     transition: all 0.3s;
   }
@@ -190,7 +200,7 @@ ul, ol {
       color: var(--text-primary);
       white-space: nowrap;
       display: block;
-      padding: 1.4rem 0;
+      padding: 1.7rem 0;
       font-weight: bold;
 
       &:hover {
@@ -217,7 +227,7 @@ ul, ol {
         margin-top: 0.3rem;
 
         .submenu-title {
-          padding: 0 0 0.8rem 0;
+          padding: 0 0 0.6rem 0;
           font-size: 1.2rem;
           font-weight: 600;
           color: var(--text-primary);
@@ -274,7 +284,7 @@ ul, ol {
 .user-actions {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1.1rem;
 
   .user-link {
     padding: 0.6rem 1.1rem;
@@ -291,7 +301,7 @@ ul, ol {
   }
 
   .btn-signup {
-    padding: 0.6rem 1.4rem;
+    padding: 0.6rem 1.7rem;
     font-size: 1rem;
     font-weight: 600;
     color: white;
@@ -344,15 +354,16 @@ ul, ol {
   .search-inner {
     max-width: 100rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 2.3rem;
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 1.1rem;
   }
 
   .search-input {
     flex: 1;
-    padding: 0.9rem 1.1rem;
+    min-height: 3.1rem;
+    padding: 0.6rem 1.1rem;
     font-size: 1.1rem;
     background: var(--bg-input);
     color: var(--text-primary);
@@ -450,7 +461,7 @@ ul, ol {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.4rem;
+    padding: 1.7rem;
     border-bottom: 1px solid var(--border-color);
 
     h2 {
@@ -489,7 +500,7 @@ ul, ol {
 
     > a {
       display: block;
-      padding: 1.1rem 1.4rem;
+      padding: 1.1rem 1.7rem;
       font-size: 1.1rem;
       font-weight: 500;
       color: var(--text-primary);
@@ -508,7 +519,7 @@ ul, ol {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 1.1rem 1.4rem;
+        padding: 1.1rem 1.7rem;
         font-size: 1.1rem;
         font-weight: 500;
         color: var(--text-primary);
@@ -561,7 +572,7 @@ ul, ol {
       li {
         a {
           display: block;
-          padding: 0.9rem 1.4rem 0.9rem 2.9rem;
+          padding: 0.6rem 1.7rem 0.6rem calc(1.7rem + 1.1rem); // 상위 메뉴보다 한 단계 들여쓰기
           font-size: 1rem;
           color: var(--text-secondary);
           transition: all 0.2s;
@@ -576,14 +587,14 @@ ul, ol {
   }
 
   .mobile-menu-auth {
-    padding: 1.4rem;
+    padding: 1.7rem;
     border-top: 1px solid var(--border-color);
     display: flex;
     gap: 0.6rem;
 
     a {
       flex: 1;
-      padding: 0.7rem;
+      padding: 0.6rem;
       text-align: center;
       font-size: 1rem;
       font-weight: 600;
@@ -765,7 +776,7 @@ ul, ol {
     }
   }
 
-  .header-left {
+  .rb-header .header-left {
     gap: 1.1rem;
   }
 
@@ -779,14 +790,15 @@ ul, ol {
     font-size: 13px;
   }
 
-  .container {
-    padding: 0 1.4rem;
+  .container,
+  .search-box .search-inner {
+    padding: 0 1.7rem;
   }
 
   .rb-header .header-inner {
-    padding: 0 1.4rem;
+    padding: 0 1.7rem;
     height: 3.5rem;
-    gap: 0.7rem;
+    gap: 0.6rem;
   }
 
   .logo img {
@@ -798,27 +810,16 @@ ul, ol {
     line-height: 1.5rem;
   }
 
-  .header-left {
-    gap: 0.5rem;
+  .rb-header .header-left {
+    gap: 0.6rem;
   }
 
-  .header-right {
-    gap: 0.7rem;
-  }
-
-  .search-toggle,
-  .write-toggle {
-    width: 2.4rem;
-    height: 2.4rem;
-
-    img, svg {
-      width: 18px;
-      height: 18px;
-    }
+  .rb-header .header-right {
+    gap: 0.6rem;
   }
 
   .mobile-menu-toggle {
-    padding: 0.4rem;
+    padding: 0.3rem;
 
     span.hamburger-line {
       width: 1.4rem;
@@ -835,13 +836,18 @@ ul, ol {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
+  color: #666; // icons 폴더의 아이콘과 같은 색
   border-radius: 0.6rem;
   transition: all 0.2s;
 
   &:hover {
     background: var(--bg-hover);
-    color: var(--text-primary);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    filter: var(--icon-filter);
   }
 
   .icon-sun {
@@ -867,14 +873,14 @@ ul, ol {
     font-size: 12px;
   }
 
-  .container {
+  .container,
+  .search-box .search-inner {
     padding: 0 1.1rem;
   }
 
   .rb-header .header-inner {
     padding: 0 1.1rem;
     height: 3.2rem;
-    gap: 0.5rem;
   }
 
   .logo img {
@@ -886,30 +892,7 @@ ul, ol {
     line-height: 1.3rem;
   }
 
-  .header-left {
-    gap: 0.4rem;
-  }
-
-  .header-right {
-    gap: 0.5rem;
-  }
-
-  .search-toggle,
-  .write-toggle {
-    width: 2rem;
-    height: 2rem;
-
-    img, svg {
-      width: 16px;
-      height: 16px;
-    }
-  }
-
-  .mobile-menu-toggle {
-    padding: 0.3rem;
-
-    span.hamburger-line {
-      width: 1.2rem;
-    }
+  .mobile-menu-toggle span.hamburger-line {
+    width: 1.2rem;
   }
 }
